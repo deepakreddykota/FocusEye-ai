@@ -1,0 +1,88 @@
+/* SEAT MAP GRID */
+.seat-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.seat {
+  padding: 20px 10px;
+  background: #1a2e40;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+
+.seat.occupied {
+  background: rgba(0, 255, 204, 0.15);
+  border-color: #00ffcc;
+  color: #00ffcc;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.seat.empty {
+  color: #8892b0;
+  border-color: #1a2e40;
+}
+
+/* REGISTRY LAYOUT */
+.registry-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+}
+
+.registry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #1a2e40;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.registry-form h3 {
+  color: #00ffcc;
+}
+
+.registry-form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #12263a;
+  color: white;
+}
+
+.registry-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.registry-table-container th, .registry-table-container td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #1a2e40;
+}
+
+.registry-table-container th {
+  color: #00ffcc;
+}
+
+.remove-btn {
+  background: transparent;
+  border: 1px solid #ff4444;
+  color: #ff4444;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.remove-btn:hover {
+  background: #ff4444;
+  color: white;
+}

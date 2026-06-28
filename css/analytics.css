@@ -1,0 +1,181 @@
+/* ANALYSIS */
+.analysis-box {
+  margin: 20px;
+  padding: 30px;
+  background: #12263a;
+  border-radius: 20px;
+  box-shadow: 0 0 10px #00ffcc;
+}
+
+.analysis-box h2 {
+  margin-bottom: 15px;
+  color: #00ffcc;
+}
+
+/* EMOTION PROGRESS BARS */
+.emotions-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.emotion-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.emotion-label {
+  width: 100px;
+  font-weight: bold;
+  color: #8892b0;
+}
+
+.emotion-bar-bg {
+  flex: 1;
+  background: #1a2e40;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.emotion-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #00c6ff, #00ffcc);
+  width: 0%;
+  transition: width 0.5s ease-out;
+}
+
+.emotion-percent {
+  width: 50px;
+  text-align: right;
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+/* EYE GAZE MAP */
+.gaze-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+#gazeTrackerCanvas {
+  background: #1a2e40;
+  border-radius: 15px;
+  border: 1px solid #00ffcc;
+}
+
+.gaze-stats {
+  background: #1a2e40;
+  padding: 20px;
+  border-radius: 15px;
+  min-width: 200px;
+}
+
+.gaze-stats p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.gaze-stats span {
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+/* AI INSIGHTS CARDS */
+.insight-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.insight-card {
+  background: rgba(0, 255, 204, 0.05);
+  border: 1px dashed #00ffcc;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.insight-icon {
+  font-size: 24px;
+}
+
+.insight-content h3 {
+  color: #00ffcc;
+  margin-bottom: 5px;
+}
+
+.insight-content p {
+  color: #8892b0;
+  font-size: 14px;
+}
+
+/* ATTENTION LEADERBOARD */
+.leaderboard-list {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leader-item {
+  background: #1a2e40;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leader-item.rank-1 {
+  border: 1.5px solid gold;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.leader-item.rank-2 {
+  border: 1.5px solid silver;
+}
+
+.leader-item.rank-3 {
+  border: 1.5px solid #cd7f32;
+}
+
+.leader-name {
+  font-weight: bold;
+}
+
+.leader-score {
+  color: #00ffcc;
+  font-weight: bold;
+}
+
+/* HISTORY STATS */
+.history-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.history-stat {
+  background: #1a2e40;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.history-percent {
+  font-size: 40px;
+  font-weight: bold;
+  color: #00ffcc;
+  margin-top: 10px;
+}
