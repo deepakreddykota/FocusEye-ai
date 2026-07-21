@@ -151,6 +151,45 @@ def test_sidebar_navigation_and_features(driver):
     home_sec = driver.find_element(By.ID, "homeSection")
     assert not "hidden" in home_sec.get_attribute("class"), "Home section should not be hidden"
 
+def test_camera_toggle_updates_student_count(driver):
+    # 1. Navigate to Camera Settings
+    driver.find_element(By.ID, "nav-camera-control").click()
+    camera_control_sec = driver.find_element(By.ID, "cameraControlSection")
+    assert not "hidden" in camera_control_sec.get_attribute("class"), "Camera Settings section should not be hidden"
+    
+    # 2. Click the camera toggle button to turn it off
+    toggle_btn = driver.find_element(By.ID, "cameraToggleBtn")
+    assert "CAMERA ON" in toggle_btn.text
+    toggle_btn.click()
+    
+    # Verify the button text changes to indicate camera is off
+    assert "CAMERA OFF" in toggle_btn.text
+    
+    # 3. Navigate back to Dashboard home
+    driver.find_element(By.ID, "nav-home").click()
+    
+    # Verify student count is 0
+    students_el = driver.find_element(By.ID, "students")
+    WebDriverWait(driver, 5).until(lambda d: students_el.text == "0")
+    assert students_el.text == "0", "Student count should be 0 when camera is turned off"
+    
+    # Verify detection status is Offline
+    status_el = driver.find_element(By.ID, "detectionStatus")
+    assert "Offline" in status_el.text or "Camera Power Off" in status_el.text
+    
+    # 4. Navigate back to Camera Settings and turn it on
+    driver.find_element(By.ID, "nav-camera-control").click()
+    toggle_btn.click()
+    assert "CAMERA ON" in toggle_btn.text
+    
+    # 5. Navigate back to Dashboard home
+    driver.find_element(By.ID, "nav-home").click()
+    
+    # Verify student count returns to the random active range
+    WebDriverWait(driver, 5).until(lambda d: 4 <= int(students_el.text) <= 10)
+    detected_count = int(students_el.text)
+    assert 4 <= detected_count <= 10, f"Detected count should be restored between 4 and 10, found {detected_count}"
+
 def test_logout(driver):
     # 1. Navigate to Logout Confirmation section
     driver.find_element(By.ID, "nav-logout-view").click()
@@ -170,3 +209,57 @@ def test_logout(driver):
     assert driver.find_element(By.ID, "username").get_attribute("value") == "", "Username field should be empty"
     assert driver.find_element(By.ID, "password").get_attribute("value") == "", "Password field should be empty"
     assert not driver.find_element(By.ID, "rememberMe").is_selected(), "Remember Me checkbox should be unselected"
+
+def test_email_and_mobile_auth_modes(driver):
+    # Test Email Auth Tab switching
+    email_tab = driver.find_element(By.ID, "loginEmailTab")
+    mobile_tab = driver.find_element(By.ID, "loginMobileTab")
+    
+    mobile_tab.click()
+    assert "Mobile Phone Number" in driver.find_element(By.ID, "loginInputLabel").text
+    
+    email_tab.click()
+    assert "Email Address" in driver.find_element(By.ID, "loginInputLabel").text
+    
+    # Test Create Account via Mobile Tab
+    driver.find_element(By.XPATH, "//button[text()='Create Account']").click()
+    
+    create_email_tab = driver.find_element(By.ID, "createEmailTab")
+    create_mobile_tab = driver.find_element(By.ID, "createMobileTab")
+    
+    create_mobile_tab.click()
+    assert "Mobile Phone Number" in driver.find_element(By.ID, "createContactLabel").text
+    
+    # Create Mobile Account
+    driver.find_element(By.ID, "newUser").clear()
+    driver.find_element(By.ID, "newUser").send_keys("TeacherMobile")
+    driver.find_element(By.ID, "newUserContact").clear()
+    driver.find_element(By.ID, "newUserContact").send_keys("+15559876543")
+    driver.find_element(By.ID, "newPass").clear()
+    driver.find_element(By.ID, "newPass").send_keys("mobilepass123")
+    driver.find_element(By.XPATH, "//button[text()='Create']").click()
+    
+    WebDriverWait(driver, 5).until(EC.alert_is_present())
+    alert = driver.switch_to.alert
+    assert "Account Created Successfully" in alert.text
+    alert.accept()
+    
+    # Login with Mobile Phone Number
+    mobile_tab = driver.find_element(By.ID, "loginMobileTab")
+    mobile_tab.click()
+    
+    username_input = driver.find_element(By.ID, "username")
+    username_input.clear()
+    username_input.send_keys("+15559876543")
+    
+    pass_input = driver.find_element(By.ID, "password")
+    pass_input.clear()
+    pass_input.send_keys("mobilepass123")
+    
+    driver.find_element(By.XPATH, "//button[text()='Login']").click()
+    
+    WebDriverWait(driver, 5).until(
+        lambda d: not "hidden" in d.find_element(By.ID, "dashboard").get_attribute("class")
+    )
+    assert driver.find_element(By.ID, "dashboard").is_displayed()
+

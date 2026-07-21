@@ -1,0 +1,2 @@
+com.example.focuseye
+mipmap ic_launcher
