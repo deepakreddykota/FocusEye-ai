@@ -301,7 +301,7 @@ def start_server(ips, port):
     print("="*60 + "\n")
     
     try:
-        with socketserver.TCPServer(("", port), CustomHTTPRequestHandler) as httpd:
+        with socketserver.ThreadingTCPServer(("", port), CustomHTTPRequestHandler) as httpd:
             httpd.serve_forever()
     except KeyboardInterrupt:
         print("\nShutting down the server...")

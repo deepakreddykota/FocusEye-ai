@@ -26,7 +26,20 @@ async function startCamera() {
   }
 
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    let constraints = { video: true };
+    if (typeof currentCameraMode !== 'undefined') {
+      if (currentCameraMode === "front") {
+        constraints = { video: { facingMode: "user" } };
+        video.classList.add("mirrored");
+      } else {
+        constraints = { video: { facingMode: "environment" } };
+        video.classList.remove("mirrored");
+      }
+    } else {
+      video.classList.remove("mirrored");
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia(constraints);
     video.srcObject = stream;
 
     video.addEventListener("loadedmetadata", () => {
@@ -34,7 +47,7 @@ async function startCamera() {
       canvas.height = video.videoHeight;
     });
   } catch (err) {
-    console.warn("Camera Access Denied. Running dashboard in simulation mode.");
+    console.warn("Camera Access Denied. Running dashboard in simulation mode.", err);
   }
   startDetection();
 }
@@ -91,4 +104,30 @@ function drawOverlay(count) {
     ctx.font      = "14px Arial";
     ctx.fillText(`S${i + 1}`, x + 4, y - 4);
   }
+}
+
+/* ─── SWITCH CAMERA SOURCE ─────────────────────────── */
+async function switchCameraSource(mode) {
+  currentCameraMode = mode;
+  
+  // Sync the settings selector dropdown
+  const selectSettings = document.getElementById("cameraSourceSelectSettings");
+  if (selectSettings) {
+    selectSettings.value = mode;
+  }
+  
+  // Sync the main page selector dropdown
+  const selectMain = document.getElementById("cameraSourceSelect");
+  if (selectMain) {
+    selectMain.value = mode;
+  }
+
+  if (stream) {
+    stopCamera();
+    await startCamera();
+  }
+}
+
+async function switchCameraSourceSettings(mode) {
+  await switchCameraSource(mode);
 }

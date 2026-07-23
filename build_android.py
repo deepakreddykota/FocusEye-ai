@@ -17,7 +17,7 @@ def sync_assets():
     src_html = os.path.join(base_dir, "frontend", "index.html")
     src_css = os.path.join(base_dir, "frontend", "css")
     src_js = os.path.join(base_dir, "frontend", "js")
-    
+
     # Ensure assets dir exists
     os.makedirs(assets_dir, exist_ok=True)
     

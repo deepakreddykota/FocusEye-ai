@@ -43,6 +43,9 @@ function rescanStudents() {
 
 /* ─── MENU / SECTION NAVIGATION ─────────────────────── */
 function showSection(sectionId, clickedItem) {
+  // Auto-close sidebar on mobile after navigating
+  closeSidebar();
+
   const sections = [
     "homeSection", "attentionSection", "cameraSection", "cameraControlSection",
     "occupancySection", "registrySection", "studentsSection", "emotionsSection",
@@ -65,6 +68,25 @@ function showSection(sectionId, clickedItem) {
   // Run page-specific layout triggers immediately on navigation
   if (sectionId === "gazeSection") {
     drawGazeMap();
+  }
+}
+
+/* ─── MOBILE SIDEBAR DRAWER CONTROL ─────────────────── */
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  if (sidebar && overlay) {
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("active");
+  }
+}
+
+function closeSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  if (sidebar && overlay) {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("active");
   }
 }
 

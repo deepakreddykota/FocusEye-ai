@@ -149,15 +149,20 @@ async function runDetectionTick() {
     drawOverlay(studentCount);
   } else if (canvas.width > 0 && canvas.height > 0 && detections.length > 0) {
     const resizedDetections = faceapi.resizeResults(detections, { width: canvas.width, height: canvas.height });
+    const isMirrored = video.classList.contains("mirrored");
     resizedDetections.forEach((detection, idx) => {
       const box = detection.box;
+      
+      // Calculate mirrored x coordinate if front/selfie camera is active
+      const x = isMirrored ? (canvas.width - box.x - box.width) : box.x;
+      
       ctx.strokeStyle = "#00ffcc";
       ctx.lineWidth = 3;
-      ctx.strokeRect(box.x, box.y, box.width, box.height);
+      ctx.strokeRect(x, box.y, box.width, box.height);
       
       ctx.fillStyle = "#00ffcc";
       ctx.font = "16px Arial";
-      ctx.fillText(`Student ${idx + 1}`, box.x + 4, box.y - 4);
+      ctx.fillText(`Student ${idx + 1}`, x + 4, box.y - 4);
     });
   }
 

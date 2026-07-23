@@ -96,3 +96,39 @@
   font-size: 13px;
   color: #8892b0;
 }
+
+/* CAMERA WRAPPER LAYOUT & OVERLAY ALIGNMENT */
+.camera-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #08131d;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+}
+
+.camera-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.camera-wrapper video.mirrored {
+  transform: scaleX(-1);
+}
+
+.camera-wrapper canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+

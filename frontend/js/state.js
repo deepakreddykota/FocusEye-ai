@@ -33,3 +33,7 @@ let teacherNotes = [];
 // Session Scheduler variables
 let schedulerTimer = null;
 let schedulerSecondsLeft = 0;
+
+// Camera selection state ("front" or "back")
+let currentCameraMode = "front";
+

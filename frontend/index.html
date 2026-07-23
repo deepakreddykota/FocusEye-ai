@@ -61,6 +61,8 @@
       <button class="btn-primary" onclick="login()">Login</button>
       <button class="btn-secondary" onclick="showCreate()">Create Account</button>
 
+
+
       <div class="security-badge">
         <span>🛡️ 256-Bit SSL Dual Mobile & Email Auth</span>
       </div>
@@ -105,8 +107,37 @@
       <button class="btn-primary" onclick="createAccount()">Create</button>
       <button class="btn-secondary" onclick="backLogin()">Back</button>
 
+
+
       <div class="security-badge">
         <span>🔒 Secure Verification Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTP VERIFICATION PAGE -->
+  <div id="otpPage" class="login-container hidden">
+    <div class="login-box">
+      <h1>🔐 OTP Verification</h1>
+      <p class="login-subtitle" id="otpSubtitle">Enter the 6-digit code sent to your device</p>
+      
+      <div id="otpAlert" class="auth-alert-message"></div>
+
+      <div class="input-group">
+        <label class="input-label" for="otpInput">One-Time Password (OTP)</label>
+        <input type="text" id="otpInput" placeholder="Enter 6-digit code" maxlength="6" style="text-align: center; letter-spacing: 4px; font-size: 18px; font-weight: bold;">
+        <span class="input-hint">Code expires in 5 minutes</span>
+      </div>
+
+      <button class="btn-primary" onclick="verifyOTP()">Verify & Proceed</button>
+      <button class="btn-secondary" onclick="cancelOTP()">Cancel</button>
+
+      <div class="remember-me" style="justify-content: center; margin-top: 15px;">
+        <span style="font-size: 12px; color: #8892b0;">Didn't receive code? <a href="#" onclick="resendOTP(); return false;" style="color: #00ffcc; text-decoration: none; font-weight: bold;">Resend OTP</a></span>
+      </div>
+
+      <div class="security-badge">
+        <span>🛡️ Secured Session Authentication</span>
       </div>
     </div>
   </div>
@@ -114,8 +145,11 @@
   <!-- DASHBOARD CONTAINER -->
   <div id="dashboard" class="hidden">
 
+    <!-- Sidebar Backdrop Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside id="sidebar" class="sidebar">
       <h2>🎯 FocusEye</h2>
       
       <div class="sidebar-category">Core Views</div>
@@ -156,13 +190,18 @@
         <li id="nav-help" class="nav-item" onclick="showSection('helpSection', this)">❓ Help & FAQ</li>
         <li id="nav-logout-view" class="nav-item" onclick="showSection('logoutViewSection', this)">🚪 Logout</li>
       </ul>
+
+
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
       <header>
-        <div class="logo">👁 AI Smart Classroom</div>
+        <div class="header-left">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+          <div class="logo">👁 AI Smart Classroom</div>
+        </div>
         <div class="header-profile">
           <span id="headerTeacherName">Welcome, Teacher</span>
           <button class="logout-btn" onclick="logout()">Logout</button>
@@ -223,6 +262,15 @@
       <section id="cameraSection" class="hidden">
         <div class="view-card">
           <h2>📷 Live Classroom Camera Feed</h2>
+          
+          <div style="margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <label for="cameraSourceSelect" style="color: #00ffcc; font-weight: bold; font-size: 14px;">Select Camera:</label>
+            <select id="cameraSourceSelect" class="form-select" onchange="switchCameraSource(this.value)" style="max-width: 250px; background: #0f1e2d; color: white; border: 1px solid #1a2e40; padding: 8px; border-radius: 8px;">
+              <option value="front">Front Camera (Selfie)</option>
+              <option value="back">Back Camera (Environment)</option>
+            </select>
+          </div>
+
           <div class="camera-wrapper">
             <video id="video" autoplay muted playsinline></video>
             <canvas id="overlay"></canvas>
@@ -241,9 +289,9 @@
           </div>
           <div class="form-group">
             <label>Webcam Source Input:</label>
-            <select class="form-select">
-              <option>Default System Camera (Integrated)</option>
-              <option>External USB Webcam (Simulated)</option>
+            <select id="cameraSourceSelectSettings" class="form-select" onchange="switchCameraSourceSettings(this.value)">
+              <option value="front">Front Camera (Selfie)</option>
+              <option value="back">Back Camera (Environment)</option>
             </select>
           </div>
           <div class="form-group">
